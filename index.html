@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lab_Web_Cookies — Гладков В. В.</title>
+  <style>
+    body{font:18px/1.55 system-ui,sans-serif;max-width:740px;margin:48px auto;padding:0 20px;color:#222}
+    code,output{background:#f3f3f3;padding:3px 6px;border-radius:4px}
+    button{font:inherit;padding:8px 15px;cursor:pointer}
+    .hint{color:#555}
+  </style>
+</head>
+<body>
+  <h1>Лабораторная работа Lab_Web_Cookies</h1>
+  <p>Студент группы 25ИП3Б — Гладков В. В.</p>
+  <p>Страница устанавливает cookie <code>student=gladkov</code> на семь суток.</p>
+  <p>Текущее значение <output id="cookie-value">проверяется…</output></p>
+  <p>Срок хранения до <time id="expiry"></time></p>
+  <button id="set-cookie" type="button">Установить cookie заново</button>
+  <p class="hint">Для проверки откройте инструменты разработчика → Хранилище или Приложение → Cookies.</p>
+  <script>
+    const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+    function setStudentCookie() {
+      document.cookie = `student=gladkov; expires=${expires.toUTCString()}; path=/; SameSite=Lax; Secure`;
+      document.getElementById('cookie-value').textContent =
+        document.cookie.split('; ').find(item => item.startsWith('student=')) || 'не найдено';
+      document.getElementById('expiry').textContent = expires.toLocaleString('ru-RU');
+    }
+    document.getElementById('set-cookie').addEventListener('click', setStudentCookie);
+    setStudentCookie();
+  </script>
+</body>
+</html>
