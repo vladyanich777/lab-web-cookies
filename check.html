@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Проверка сохранения cookie</title></head>
+<body>
+  <h1>Проверка сохранения cookie</h1>
+  <p>На этой странице cookie не создаётся.</p>
+  <p id="result"></p>
+  <script>
+    document.getElementById('result').textContent =
+      document.cookie.split('; ').find(item => item.startsWith('student=')) ||
+      'Cookie student не найден';
+  </script>
+</body>
+</html>
